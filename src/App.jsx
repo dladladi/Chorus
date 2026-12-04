@@ -1,7 +1,14 @@
-import { Button } from './components/ui/button.jsx'
+import { Header } from './components/ui/header.jsx'
+import { Panels } from './components/ui/panels.jsx'
+
 
 export default function App() {
   return (
-      <Button>Click me</Button>
+      <>
+        <div className="flex row justify-between p-1 text-white w-full h-10">
+          <Header />
+        </div>
+        <Panels />
+      </>
   )
 }
