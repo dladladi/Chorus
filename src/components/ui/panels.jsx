@@ -3,7 +3,6 @@ import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from './resizabl
 
 export function Panels() {
     return (
-      <div>
         <ResizablePanelGroup orientation="horizontal" className="min-h-screen rounded border">
           <ResizablePanel defaultSize="70px" minSize="70px" maxSize="200px">
             <Button>Left</Button>
@@ -13,6 +12,5 @@ export function Panels() {
             <Button>Middle</Button>
           </ResizablePanel>
         </ResizablePanelGroup>
-      </div>
     )
 }

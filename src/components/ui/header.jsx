@@ -1,11 +1,11 @@
 import { Button } from './button.jsx'
+import { SidebarTrigger } from './sidebar.jsx'
 
 export function Header() {
   return (
     <>
-          <Button>Home</Button>
-          <Button>About</Button>
-          <Button>Contact</Button>
+      <Button>About</Button>
+      <Button>Contact</Button>
     </>
   )
 }
