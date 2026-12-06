@@ -3,6 +3,7 @@ import { Button } from './components/ui/button.jsx'
 import { AppSidebar } from './components/ui/appSidebar.jsx'
 import { SidebarProvider, SidebarTrigger} from './components/ui/sidebar.jsx'
 import { SongList } from './components/ui/song-list.jsx'
+import { Footer } from './components/ui/footer.jsx'
 
 
 export default function App() {
@@ -21,11 +22,15 @@ export default function App() {
               </main>
             </div>
           </SidebarProvider>
+
+
           <SidebarProvider className="w-auto">
             <AppSidebar side="right"/>
           </SidebarProvider>
-          <footer className="fixed bottom-0 left-0 z-50 w-full h-16 bg-zinc-900 border-t p-2 text-white flex items-center justfy-center">
-            <Button>Hehe</Button>
+
+
+          <footer className="fixed bottom-0 left-0 z-50 w-full h-16 bg-zinc-900 border-t p-2 text-white flex items-center justify-center">
+            <Footer />
           </footer>
         </div>
       </>

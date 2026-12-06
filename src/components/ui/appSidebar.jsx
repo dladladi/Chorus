@@ -3,7 +3,7 @@ import { Button } from './button.jsx'
 
 export function AppSidebar({side}) {
   return (
-    <Sidebar side={side} variant='floating' collapsible='icon' className="pb-16">
+    <Sidebar side={side} variant='floating' collapsible='icon' className="pb-15">
         <SidebarHeader>
             <SidebarTrigger />
         </SidebarHeader>
