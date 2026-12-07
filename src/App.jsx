@@ -29,7 +29,7 @@ export default function App() {
           </SidebarProvider>
 
 
-          <footer className="fixed bottom-0 left-0 z-50 w-full h-16 bg-zinc-900 border-t p-2 text-white flex items-center justify-center">
+          <footer className="fixed bottom-0 left-0 z-50 w-full h-16 bg-sidebar border-t p-2 text-white flex items-center justify-center gap-4">
             <Footer />
           </footer>
         </div>
