@@ -1,10 +1,10 @@
 import { Sidebar, SidebarContent, SidebarGroup, SidebarSeparator, SidebarHeader, SidebarFooter, SidebarTrigger, SidebarMenu, SidebarMenuItem, SidebarMenuButton } from './sidebar.jsx'
 import { Button } from './button.jsx'
-import { LibraryBigIcon, HeartIcon, Disc3Icon, ListMusicIcon, ClockFadingIcon, DiscAlbumIcon, SettingsIcon} from "lucide-react"
+import { LibraryBigIcon, HeartIcon, Disc3Icon, ListMusicIcon, ClockFadingIcon, UserRoundIcon, SettingsIcon} from "lucide-react"
 
-export function AppSidebar({side}) {
+export function AppSidebarLeft() {
   return (
-    <Sidebar side={side} variant='floating' collapsible='icon' className="pb-18">
+    <Sidebar side="left" variant='floating' collapsible='icon' className="pb-19">
         <SidebarHeader className="items-start">
             <SidebarTrigger size="icon"/>
         </SidebarHeader>
@@ -36,7 +36,7 @@ export function AppSidebar({side}) {
 
                     <SidebarMenuItem>
                         <SidebarMenuButton tooltip="Artists">
-                            <Disc3Icon />
+                            <UserRoundIcon />
                             <span>Artists</span>
                         </SidebarMenuButton>
                     </SidebarMenuItem>
@@ -50,7 +50,7 @@ export function AppSidebar({side}) {
 
                     <SidebarMenuItem>
                         <SidebarMenuButton tooltip="Albums">
-                            <DiscAlbumIcon />
+                            <Disc3Icon />
                             <span>Albums</span>
                         </SidebarMenuButton>
                     </SidebarMenuItem>

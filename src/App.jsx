@@ -1,17 +1,18 @@
 import { Header } from './components/ui/header.jsx'
-import { Button } from './components/ui/button.jsx'
-import { AppSidebar } from './components/ui/appSidebar.jsx'
-import { SidebarProvider, SidebarTrigger} from './components/ui/sidebar.jsx'
+import { AppSidebarLeft } from './components/ui/app-sidebar-left.jsx'
+import { AppSidebarRight } from './components/ui/app-sidebar-right.jsx'
+import { SidebarProvider } from './components/ui/sidebar.jsx'
 import { SongList } from './components/ui/song-list.jsx'
 import { Footer } from './components/ui/footer.jsx'
-
+import { AudioPlayer, AudioPlayerSeek } from "./components/ui/audio-player";
+import { AspectRatio } from "@/components/ui/aspect-ratio.jsx"
 
 export default function App() {
   return (
       <>
         <div className="flex w-full h-full">
           <SidebarProvider defaultOpen={false} className="w-full">
-            <AppSidebar side="left"/>
+            <AppSidebarLeft />
 
             <div className="flex flex-col w-full">
               <header className="flex flex-row justify-between p-1 text-white w-full h-10">
@@ -25,12 +26,34 @@ export default function App() {
 
 
           <SidebarProvider className="w-auto">
-            <AppSidebar side="right"/>
+            <AppSidebarRight />
           </SidebarProvider>
 
 
-          <footer className="fixed bottom-0 left-0 z-50 w-full h-16 bg-sidebar border-t p-2 text-white flex items-center justify-center gap-4">
-            <Footer />
+          <footer className="fixed bottom-0 left-0 z-50 w-full h-18 bg-sidebar border-t p-1.5 grid grid-cols-3 items-center">
+
+
+            <div className="flex items-center justify-start">
+              <div className="w-12 shrink-0">
+                  <AspectRatio ratio={1/1} className="w-full rounded-lg bg-muted" />
+              </div>
+              <div className="flex flex-col px-3">
+                <p className="text-sm text-primary py-1">
+                  Song Name
+                </p>
+                <p className="text-xs text-primary py-0.5">
+                  Artist
+                </p>
+              </div>
+            </div>
+
+
+            <div className="flex flex-col items-center justify-center">
+              <Footer />
+              <AudioPlayer>
+                <AudioPlayerSeek className="pt-1"/>
+              </AudioPlayer>
+            </div>
           </footer>
         </div>
       </>
