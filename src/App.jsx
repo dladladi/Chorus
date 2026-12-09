@@ -3,7 +3,7 @@ import { AppSidebarLeft } from './components/ui/app-sidebar-left.jsx'
 import { AppSidebarRight } from './components/ui/app-sidebar-right.jsx'
 import { SidebarProvider } from './components/ui/sidebar.jsx'
 import { SongList } from './components/ui/song-list.jsx'
-import { Footer } from './components/ui/footer.jsx'
+import { Player, Controls } from './components/ui/footer.jsx'
 import { AudioPlayer, AudioPlayerSeek } from "./components/ui/audio-player";
 import { AspectRatio } from "@/components/ui/aspect-ratio.jsx"
 
@@ -15,9 +15,7 @@ export default function App() {
             <AppSidebarLeft />
 
             <div className="flex flex-col w-full">
-              <header className="flex flex-row justify-between p-1 text-white w-full h-10">
-                <Header />
-              </header>
+              <Header />
               <main className="p-2 w-full">
                 <SongList />
               </main>
@@ -49,11 +47,13 @@ export default function App() {
 
 
             <div className="flex flex-col items-center justify-center">
-              <Footer />
+              <Player />
               <AudioPlayer>
                 <AudioPlayerSeek className="pt-1"/>
               </AudioPlayer>
             </div>
+
+            <Controls/>
           </footer>
         </div>
       </>

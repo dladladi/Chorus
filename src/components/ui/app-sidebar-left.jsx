@@ -4,9 +4,9 @@ import { LibraryBigIcon, HeartIcon, Disc3Icon, ListMusicIcon, ClockFadingIcon, U
 
 export function AppSidebarLeft() {
   return (
-    <Sidebar side="left" variant='floating' collapsible='icon' className="pb-19">
+    <Sidebar side="left" variant='none' collapsible='icon' className="pb-18">
         <SidebarHeader className="items-start">
-            <SidebarTrigger size="icon"/>
+            <SidebarTrigger size="icon" className="justify-center"/>
         </SidebarHeader>
         <SidebarSeparator />
         <SidebarContent className="pt-3">

@@ -1,8 +1,7 @@
 import { Sidebar, SidebarContent, SidebarGroup, SidebarSeparator, SidebarHeader, SidebarFooter, SidebarTrigger, SidebarGroupLabel, useSidebar} from './sidebar.jsx'
 import { AspectRatio } from "@/components/ui/aspect-ratio.jsx"
-import { SmoothWaveform } from "@/components/ui/smooth-waveform";
 import { useDemoSignal } from "@/hooks/use-demo-signal"
-import { cn } from "@/lib/utils.js"
+import { BarVisualizer } from "@/components/ui/bar-visualizer";
 
 export function AppSidebarRight() {
 
@@ -10,17 +9,16 @@ export function AppSidebarRight() {
     const isCollapsed = state ===  "collapsed";
     const signal = useDemoSignal({kind: "music", channels: 2, seed: 100})
     return (
-        <Sidebar side="right" variant='none' collapsible='icon' className="pb-15">
-            <SidebarHeader className="items-start">
-                <SidebarTrigger size="icon"/>
+        <Sidebar side="right" variant='none' collapsible='icon' className="pb-18">
+            <SidebarHeader className="items-start justify-center">
+                <SidebarTrigger size="icon" className="justify-center" />
             </SidebarHeader>
             <SidebarSeparator />
-            <SidebarContent className="pt-3">
+            <SidebarContent className="pt-3 gap-3">
                 <SidebarGroup>
-                    <AspectRatio ratio={1/1} className="w-full p-2 rounded-lg bg-muted">
-                    </AspectRatio>
+                    <AspectRatio ratio={1/1} className="w-full p-2 rounded-lg bg-muted" />
                 </SidebarGroup>
-                <SidebarGroup>
+                <SidebarGroup className="group-data-[collapsible=icon]:hidden">
                     <SidebarGroupLabel className="text-base text-primary">
                         Song Name
                     </SidebarGroupLabel>
@@ -29,16 +27,27 @@ export function AppSidebarRight() {
                     </SidebarGroupLabel>
                 </SidebarGroup>
                 <SidebarSeparator/>
-                <SidebarGroup className={cn("pt-20", isCollapsed && "@container flex-1 flex items-center justify-center p-0")}>
-                    <div className={cn("w-full transition-transform", isCollapsed && "w-[50cqh] shrink-0 rotate-90")}>
-                        <SmoothWaveform source={signal.visual} lineWidth={2} sensitivity={0.3} mode="wave"/>
-                    </div>
-                </SidebarGroup>
-        </SidebarContent>
+                {isCollapsed && (
+                    <SidebarGroup className="flex-1 min-h-0 flex items-center justify-center p-2 overflow-hidden">
+                        <BarVisualizer orientation="vertical" source={null} barCount={60} align="center" idle="wave" className="justify-center w-9 h-full" />
+                    </SidebarGroup>
 
-            <SidebarFooter>
-            </SidebarFooter>
+                    )
+                }
+                {isCollapsed ?  (
+                <>
+                    <SidebarSeparator className=""/>                
+                    <SidebarGroup className="pt-3 pb-4">
+                        <AspectRatio ratio={1/1} className="w-full p-2 rounded-lg bg-muted" />
+                    </SidebarGroup>
+                </>
+                    ) : 
+                        <SidebarGroup className="pt-3 items-center">
+                            <AspectRatio ratio={7/10} className="w-full p-2 rounded-lg bg-muted" />
+                        </SidebarGroup>
+                }
 
+            </SidebarContent>
         </Sidebar>
 
     )
