@@ -1,13 +1,13 @@
 import { Sidebar, SidebarContent, SidebarGroup, SidebarSeparator, SidebarHeader, SidebarFooter, SidebarTrigger, SidebarGroupLabel, useSidebar} from './sidebar.jsx'
 import { AspectRatio } from "@/components/ui/aspect-ratio.jsx"
-import { useDemoSignal } from "@/hooks/use-demo-signal"
 import { BarVisualizer } from "@/components/ui/bar-visualizer";
+import { useAudioAnalyser } from '@/hooks/use-audio-analyser.js';
 
-export function AppSidebarRight() {
+export function AppSidebarRight( {trackData} ) {
 
     const { state } = useSidebar();
     const isCollapsed = state ===  "collapsed";
-    const signal = useDemoSignal({kind: "music", channels: 2, seed: 100})
+    const analyzer = useAudioAnalyser(trackData, {bands:60, smoothing:0.12, minHz: 50, maxHz: 10000});
     return (
         <Sidebar side="right" variant='none' collapsible='icon' className="pb-18">
             <SidebarHeader className="items-start justify-center">
@@ -29,7 +29,7 @@ export function AppSidebarRight() {
                 <SidebarSeparator/>
                 {isCollapsed && (
                     <SidebarGroup className="flex-1 min-h-0 flex items-center justify-center p-2 overflow-hidden">
-                        <BarVisualizer orientation="vertical" source={null} barCount={60} align="center" idle="wave" className="justify-center w-9 h-full" />
+                        <BarVisualizer orientation="vertical" source={analyzer.visual} barCount={60} align="center" idle="wave" className="justify-center w-5 h-full [--bar-gap:6px] [--bar-width:2.5px]" minLevel={0.04} />
                     </SidebarGroup>
 
                     )

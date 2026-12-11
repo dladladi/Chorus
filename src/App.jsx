@@ -6,8 +6,12 @@ import { SongList } from './components/ui/song-list.jsx'
 import { Player, Controls } from './components/ui/footer.jsx'
 import { AudioPlayer, AudioPlayerSeek } from "./components/ui/audio-player";
 import { AspectRatio } from "@/components/ui/aspect-ratio.jsx"
+import { useState } from "react";
 
 export default function App() {
+
+  const [trackData, setTrackData] = useState(null);
+
   return (
       <>
         <div className="flex w-full h-full">
@@ -24,7 +28,7 @@ export default function App() {
 
 
           <SidebarProvider className="w-auto">
-            <AppSidebarRight />
+            <AppSidebarRight trackData={trackData}/>
           </SidebarProvider>
 
 
@@ -47,7 +51,7 @@ export default function App() {
 
 
             <div className="flex flex-col items-center justify-center">
-              <Player />
+              <Player setTrackData={setTrackData}/>
               <AudioPlayer>
                 <AudioPlayerSeek className="pt-1"/>
               </AudioPlayer>
