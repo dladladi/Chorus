@@ -1,21 +1,11 @@
-import { PlayIcon, SkipBackIcon, SkipForwardIcon, PauseIcon, ShuffleIcon, RepeatIcon, LogsIcon, MicVocalIcon, Volume2Icon, BluetoothIcon } from "lucide-react"
+import { PlayIcon, SkipBackIcon, SkipForwardIcon, PauseIcon, ShuffleIcon, RepeatIcon, LogsIcon, MicVocalIcon, BluetoothIcon } from "lucide-react"
 import { Button } from "./button.jsx"
-import { useState, useRef } from "react"
-import { useAudioContext } from "@/hooks/use-audio-context.jsx";
+import { VolumeButton } from "./volume-button.jsx";
+import { useAudioEngineContext } from "./audio-engine-provider.jsx";
 
-export function Player( { setTrackData} ){
-    const [state, setState] = useState(false);
-    const { context, status, resume } = useAudioContext();
-    const song = useRef();
-    async function handlePlay(){
-            await resume();
-            setTrackData(song.current);
-        if (state) {
-            song.current.pause();
-        } else {
-            await song.current.play();
-        }
-    }
+export function Player(){
+
+    const { handlePlay, player} = useAudioEngineContext();
 
     return (
         <>
@@ -27,12 +17,8 @@ export function Player( { setTrackData} ){
                     <SkipBackIcon data-icon="inline-start" className="fill-current"/>
                 </Button>
                 <Button variant="default" className="rounded-full" size="icon-lg" onClick={() => handlePlay()} >
-                    {state ? <PauseIcon data-icon="inline-start" className="fill-current"/> : <PlayIcon data-icon="inline-start" className="fill-current"/> }
+                    {player.playing ? <PauseIcon data-icon="inline-start" className="fill-current"/> : <PlayIcon data-icon="inline-start" className="fill-current"/> }
                 </Button>
-                <audio src="/Tame Impala - The Less I Know The Better.mp3" ref={song}
-                    onEnded={() => setState(false)}
-                    onPlay={() => setState(true)}
-                    onPause={() => setState(false)} />
                 <Button variant="ghost" className="rounded-full" size="icon-lg">
                     <SkipForwardIcon data-icon="inline-start" className="fill-current"/>
                 </Button>
@@ -46,12 +32,11 @@ export function Player( { setTrackData} ){
 }
 
 export function Controls(){
+    const { setMute, setVolume, volume, mute } = useAudioEngineContext();
     return (
         <>
             <div className="flex items-center justify-end">
-                <Button variant="ghost" className="px-3" size="icon">
-                    <Volume2Icon data-icon="inline-start"/>
-                </Button>
+                <VolumeButton setMute={setMute} setVolume={setVolume} mute={mute} volume={volume}/>
                 <Button variant="ghost" className="px-3" size="icon">
                     <MicVocalIcon data-icon="inline-start"/>
                 </Button>

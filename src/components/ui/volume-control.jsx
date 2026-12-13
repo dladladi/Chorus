@@ -167,7 +167,7 @@ export const VolumeControlValue = ({
   return (
     <span
       className={cn(
-        "text-muted-foreground w-9 shrink-0 text-end font-mono text-xs tabular-nums",
+        "text-muted-foreground w-9 pt-3 shrink-0 text-center font-mono text-xs tabular-nums",
         className
       )}
       data-slot="volume-control-value"
@@ -268,7 +268,7 @@ export const VolumeControl = ({
     <VolumeControlContext.Provider value={contextValue}>
       <div
         className={cn(
-          "group/volume-control flex items-center gap-2 data-disabled:opacity-50",
+          "group/volume-control flex w-full justify-center items-center gap-2 data-disabled:opacity-50",
           orientation === "vertical" && "flex-col-reverse",
           size === "sm" &&
             "[--volume-thumb-size:0.75rem] [--volume-track-size:0.1875rem]",

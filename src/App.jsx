@@ -4,13 +4,12 @@ import { AppSidebarRight } from './components/ui/app-sidebar-right.jsx'
 import { SidebarProvider } from './components/ui/sidebar.jsx'
 import { SongList } from './components/ui/song-list.jsx'
 import { Player, Controls } from './components/ui/footer.jsx'
-import { AudioPlayer, AudioPlayerSeek } from "./components/ui/audio-player";
+import { AudioPlayer, AudioPlayerSeek, AudioPlayerTime } from "./components/ui/audio-player";
 import { AspectRatio } from "@/components/ui/aspect-ratio.jsx"
-import { useState } from "react";
+import { useAudioEngineContext } from './components/ui/audio-engine-provider.jsx'
 
 export default function App() {
-
-  const [trackData, setTrackData] = useState(null);
+  const { player } = useAudioEngineContext();
 
   return (
       <>
@@ -27,8 +26,8 @@ export default function App() {
           </SidebarProvider>
 
 
-          <SidebarProvider className="w-auto">
-            <AppSidebarRight trackData={trackData}/>
+          <SidebarProvider defaultOpen={false} className="w-auto">
+            <AppSidebarRight />
           </SidebarProvider>
 
 
@@ -51,13 +50,15 @@ export default function App() {
 
 
             <div className="flex flex-col items-center justify-center">
-              <Player setTrackData={setTrackData}/>
-              <AudioPlayer>
+              <Player />
+              <AudioPlayer player={player} >
+                <AudioPlayerTime />
                 <AudioPlayerSeek className="pt-1"/>
+                <AudioPlayerTime type="remaining" />
               </AudioPlayer>
             </div>
 
-            <Controls/>
+            <Controls />
           </footer>
         </div>
       </>

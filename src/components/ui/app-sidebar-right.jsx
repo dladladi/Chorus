@@ -2,11 +2,13 @@ import { Sidebar, SidebarContent, SidebarGroup, SidebarSeparator, SidebarHeader,
 import { AspectRatio } from "@/components/ui/aspect-ratio.jsx"
 import { BarVisualizer } from "@/components/ui/bar-visualizer";
 import { useAudioAnalyser } from '@/hooks/use-audio-analyser.js';
+import { useAudioEngineContext } from './audio-engine-provider.jsx';
 
-export function AppSidebarRight( {trackData} ) {
+export function AppSidebarRight() {
 
     const { state } = useSidebar();
     const isCollapsed = state ===  "collapsed";
+    const { trackData } = useAudioEngineContext();
     const analyzer = useAudioAnalyser(trackData, {bands:60, smoothing:0.12, minHz: 50, maxHz: 10000});
     return (
         <Sidebar side="right" variant='none' collapsible='icon' className="pb-18">

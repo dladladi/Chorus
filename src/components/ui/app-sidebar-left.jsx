@@ -1,5 +1,4 @@
 import { Sidebar, SidebarContent, SidebarGroup, SidebarSeparator, SidebarHeader, SidebarFooter, SidebarTrigger, SidebarMenu, SidebarMenuItem, SidebarMenuButton } from './sidebar.jsx'
-import { Button } from './button.jsx'
 import { LibraryBigIcon, HeartIcon, Disc3Icon, ListMusicIcon, ClockFadingIcon, UserRoundIcon, SettingsIcon} from "lucide-react"
 
 export function AppSidebarLeft() {
