@@ -8,7 +8,7 @@ export function AppSidebarRight() {
 
     const { state } = useSidebar();
     const isCollapsed = state ===  "collapsed";
-    const { trackData } = useAudioEngineContext();
+    const { trackData, songInfo } = useAudioEngineContext();
     const analyzer = useAudioAnalyser(trackData, {bands:60, smoothing:0.12, minHz: 50, maxHz: 10000});
     return (
         <Sidebar side="right" variant='none' collapsible='icon' className="pb-18">
@@ -18,14 +18,16 @@ export function AppSidebarRight() {
             <SidebarSeparator />
             <SidebarContent className="pt-3 gap-3">
                 <SidebarGroup>
-                    <AspectRatio ratio={1/1} className="w-full p-2 rounded-lg bg-muted" />
+                    <AspectRatio ratio={1/1} className="w-full rounded-lg bg-muted flex items-center justify-center">
+                        <img src={songInfo.coverUrl} className="max-w-full max-h-full rounded-sm object-contain"/>
+                    </AspectRatio>
                 </SidebarGroup>
                 <SidebarGroup className="group-data-[collapsible=icon]:hidden">
                     <SidebarGroupLabel className="text-base text-primary">
-                        Song Name
+                        {songInfo.title}
                     </SidebarGroupLabel>
                     <SidebarGroupLabel className="text-primary">
-                        Artist
+                        {songInfo.artist} &bull; {songInfo.album}
                     </SidebarGroupLabel>
                 </SidebarGroup>
                 <SidebarSeparator/>

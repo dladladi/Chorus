@@ -8,13 +8,17 @@ export function AudioEngineProvider({ children }) {
   const [trackData, setTrackData] = useState(null);
   const [volume, setVolume] = useState(0.5);
   const [mute, setMute] = useState(false);
-  const player = useAudioPlayer({src: "/Tame Impala - The Less I Know The Better.mp3"});
-  const { handlePlay } = useAudioEngine(setTrackData, volume, mute, player);
+  const [currentSong, setCurrentSong] = useState("/1.mp3")
+  const player = useAudioPlayer({src: currentSong});
+  const { handlePlay, songInfo } = useAudioEngine(setTrackData, volume, mute, player, currentSong);
 
   return (
     <AudioEngineContext.Provider
       value={{
         handlePlay,
+        currentSong,
+        setCurrentSong,
+        songInfo,
         trackData,
         setTrackData,
         volume,
