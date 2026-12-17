@@ -1,23 +1,36 @@
-import * as React from "react"
+import { useRef } from "react"
 import { ScrollArea } from "./scroll-area.jsx"
 import { Separator } from "./separator.jsx"
-
-const tags = Array.from({ length: 50 }).map(
-  (_, i, a) => `v1.2.0-beta.${a.length - i}`
-)
+import { Button } from "./button.jsx"
+import { InteractiveGridPattern } from "@/components/ui/interactive-grid-pattern"
+import { CirclePlusIcon, PlusIcon } from "lucide-react"
+import { useAudioEngineContext } from "./audio-engine-provider.jsx"
+import { GridPattern } from "@/components/ui/grid-pattern.jsx";
 
 export function SongList() {
+  const inputRef = useRef();
+  const { setCurrentSong } = useAudioEngineContext();
+
+  function handleAdd(){
+    inputRef.current.click();
+  }
+
+  function handleFileChosen(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    setCurrentSong(URL.createObjectURL(file))
+    e.target.value = "";
+  }
   return (
-    <ScrollArea className="h-full w-full rounded-md border pb-16">
-      <div className="p-4">
-        <h4 className="mb-4 text-sm leading-none font-medium">Tags</h4>
-        {tags.map((tag) => (
-          <React.Fragment key={tag}>
-            <div className="text-sm">{tag}</div>
-            <Separator className="my-2" />
-          </React.Fragment>
-        ))}
-      </div>
-    </ScrollArea>
+        <GridPattern className="min-h-128" fade="radial" size={32} squares={10} dashed>
+          <div className="relative h-200 overflow-hidden flex flex-col items-center justify-center">
+              <h1 className="text-4xl font-serif text-gray-300 italic tracking-widest pb-1.5 font-medium">Looks like the library is empty</h1>
+              <p className="text-sm pb-5 font-serif text-gray-300 tracking-widest italic" >Add some</p>
+              <Button variant="secondary" className="px-3 z-10 w-15 h-15 rounded-full" size="icon" onClick={handleAdd}>
+                <PlusIcon className="size-full " color="#b0b0b0" />
+              </Button>
+              <input ref={inputRef} type="file" accept="audio/*,.mp3,.wav,.flac" multiple className="hidden" onChange={handleFileChosen}/>
+          </div>
+        </GridPattern>
   )
 }

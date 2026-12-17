@@ -8,7 +8,7 @@ export function AudioEngineProvider({ children }) {
   const [trackData, setTrackData] = useState(null);
   const [volume, setVolume] = useState(0.5);
   const [mute, setMute] = useState(false);
-  const [currentSong, setCurrentSong] = useState("/1.mp3")
+  const [currentSong, setCurrentSong] = useState("/2.mp3")
   const player = useAudioPlayer({src: currentSong});
   const { handlePlay, songInfo } = useAudioEngine(setTrackData, volume, mute, player, currentSong);
 

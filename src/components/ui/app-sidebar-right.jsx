@@ -24,10 +24,11 @@ export function AppSidebarRight() {
                 </SidebarGroup>
                 <SidebarGroup className="group-data-[collapsible=icon]:hidden">
                     <SidebarGroupLabel className="text-base text-primary">
-                        {songInfo.title}
+                        <strong>{songInfo.title}</strong>
                     </SidebarGroupLabel>
                     <SidebarGroupLabel className="text-primary">
                         {songInfo.artist} &bull; {songInfo.album}
+                        <input type="file" webkitdirectory directory multiple className="hidden"/>
                     </SidebarGroupLabel>
                 </SidebarGroup>
                 <SidebarSeparator/>

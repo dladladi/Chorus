@@ -14,7 +14,7 @@ export function useAudioEngine( setTrackData, volume, mute, player, currentSong 
             title: "Unknown Title",
             artist: "Unknown Artist",
             album: "Unknown Album",
-            coverURL: null
+            coverUrl: null
         }
     );
 
@@ -47,15 +47,21 @@ export function useAudioEngine( setTrackData, volume, mute, player, currentSong 
     }
 
     useEffect(() => {
-        (async () => {
-            const file = await fetch(currentSong);
-            const blob = await file.blob();
-            
+        if (!currentSong) return
+        let coverUrl = null;
+        let cancelled = false;
 
+        (async () => {
             try{
+                const file = await fetch(currentSong);
+                const blob = await file.blob();
                 const metadata = await parseBlob(blob);
+                if (cancelled) return;
+
                 const cover = selectCover(metadata.common.picture);
-                const coverUrl = cover ? URL.createObjectURL(new Blob([cover.data], { type: cover.format })) : null;
+                coverUrl = cover ? URL.createObjectURL(new Blob([cover.data], { type: cover.format })) : null;
+
+
                 setSongInfo({
                     title: metadata.common.title || "Unknown Title",
                     artist: metadata.common.artist || "Unknown Artist",
@@ -65,8 +71,13 @@ export function useAudioEngine( setTrackData, volume, mute, player, currentSong 
             } catch (e) {
                 console.error("Error parsing metadata:", e.message);
             }
-        })(); 
-    }, []);
+        })();
+        return () => {
+            cancelled = true;
+            if (coverUrl) { URL.revokeObjectURL(coverUrl) };
+        }
+
+    }, [currentSong]);
 
     return { handlePlay, songInfo }
 }

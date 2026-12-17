@@ -41,8 +41,8 @@ export default function App() {
                   </AspectRatio>
               </div>
               <div className="flex flex-col px-3">
-                <p className="text-xs text-primary py-1">
-                  {songInfo.title}
+                <p className="text-xs text-primary py-1 font-sans">
+                  <strong>{songInfo.title}</strong>
                 </p>
                 <p className="text-[11px] text-primary py-0.5">
                   {songInfo.artist} &bull; {songInfo.album}
