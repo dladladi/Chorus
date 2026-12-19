@@ -16,9 +16,10 @@ export function SongList() {
   }
 
   function handleFileChosen(e) {
-    const file = e.target.files[0];
-    if (!file) return;
-    setCurrentSong(URL.createObjectURL(file))
+    const file = Array.from(e.target.files);
+    const audioFiles = file.filter(file => file.type.startsWith("audio/"));
+    if (audioFiles.length === 0) return;
+    setCurrentSong(URL.createObjectURL(audioFiles[0]));
     e.target.value = "";
   }
   return (
@@ -29,7 +30,8 @@ export function SongList() {
               <Button variant="secondary" className="px-3 z-10 w-15 h-15 rounded-full" size="icon" onClick={handleAdd}>
                 <PlusIcon className="size-full " color="#b0b0b0" />
               </Button>
-              <input ref={inputRef} type="file" accept="audio/*,.mp3,.wav,.flac" multiple className="hidden" onChange={handleFileChosen}/>
+              <input ref={inputRef} type="file" webkitdirectory="true" directory multiple className="hidden" onChange={handleFileChosen} />
+
           </div>
         </GridPattern>
   )

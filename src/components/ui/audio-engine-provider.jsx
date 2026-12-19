@@ -1,20 +1,35 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useState, useEffect } from "react";
 import { useAudioEngine } from "@/hooks/use-audio-engine.js";
 import { useAudioPlayer } from "@/hooks/use-audio-player";
+import { wrap } from "comlink";
 
 const AudioEngineContext = createContext(null);
+const worker = new Worker(
+  new URL('@/db/worker.js', import.meta.url),
+  { type: 'module' }
+);
+const database = wrap(worker);
 
 export function AudioEngineProvider({ children }) {
   const [trackData, setTrackData] = useState(null);
   const [volume, setVolume] = useState(0.5);
   const [mute, setMute] = useState(false);
-  const [currentSong, setCurrentSong] = useState("/2.mp3")
+  const [currentSong, setCurrentSong] = useState(null)
   const player = useAudioPlayer({src: currentSong});
   const { handlePlay, songInfo } = useAudioEngine(setTrackData, volume, mute, player, currentSong);
 
+  useEffect(() => {
+    return () => {
+      if (currentSong) {
+        URL.revokeObjectURL(currentSong);
+      }
+    };
+  }, [currentSong]);
+  
   return (
     <AudioEngineContext.Provider
       value={{
+        database,
         handlePlay,
         currentSong,
         setCurrentSong,

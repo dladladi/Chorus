@@ -41,15 +41,12 @@ export function AppSidebarRight() {
                 }
                 {isCollapsed ?  (
                 <>
-                    <SidebarSeparator className=""/>                
+                    <SidebarSeparator />                
                     <SidebarGroup className="pt-3 pb-4">
                         <AspectRatio ratio={1/1} className="w-full p-2 rounded-lg bg-muted" />
                     </SidebarGroup>
                 </>
-                    ) : 
-                        <SidebarGroup className="pt-3 items-center">
-                            <AspectRatio ratio={7/10} className="w-full p-2 rounded-lg bg-muted" />
-                        </SidebarGroup>
+                    ) : null
                 }
 
             </SidebarContent>
