@@ -15,11 +15,11 @@ export function SongList() {
     inputRef.current.click();
   }
 
-  function handleFileChosen(e) {
+  async function handleFileChosen(e) {
     const file = Array.from(e.target.files);
     const audioFiles = file.filter(file => file.type.startsWith("audio/"));
     if (audioFiles.length === 0) return;
-    setFiles(URL.createObjectURL(audioFiles));
+    setFiles(audioFiles);
     e.target.value = "";
   }
   return (

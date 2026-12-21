@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useGainNode } from "@/hooks/use-gain-node.js";
 import { useAudioContext } from "@/hooks/use-audio-context.jsx";
-import { parseBlob, selectCover } from 'music-metadata';
-import { disconnectFrom } from "./use-audio-analyser";
+import { parseBlob } from 'music-metadata';
 
 const sourceNodeMap = new WeakMap();
 
@@ -15,13 +14,12 @@ export function useAudioEngine( setTrackData, volume, mute, player, audioFiles )
             title: "Unknown Title",
             artist: "Unknown Artist",
             album: "Unknown Album",
-            coverUrl: null,
             duration: "Unknown duration",
             trackNumber: "Unknown track number",
             discNumber: "Unknown disc number",
             releaseYear: "Unknow release year",
             artists: "Unknown artists",
-            fileName: "Unknown file name",
+            uniquePath: null,
         }
     );
 
@@ -54,7 +52,7 @@ export function useAudioEngine( setTrackData, volume, mute, player, audioFiles )
     }
 
     useEffect(() => {
-        if (!audioFiles) return
+        if (!audioFiles?.length) return
         let coverUrl = null;
         let cancelled = false;
 
@@ -81,14 +79,23 @@ export function useAudioEngine( setTrackData, volume, mute, player, audioFiles )
         })();*/
         (async () => {
             try{
+                const root = await navigator.storage.getDirectory();
+                const library = await root.getDirectoryHandle("library", { create: true });
                 for ( let i = 0; i < audioFiles.length; i++){
-                    const file = await fetch(audioFiles[0]);
-                    const blob = await file.blob();
-                    const metadata = await parseBlob(blob);
+                    const metadata = await parseBlob(audioFiles[i]);
                     if (cancelled) return;
 
-                    const cover = selectCover(metadata.common.picture);
-                    coverUrl = cover ? URL.createObjectURL(new Blob([cover.data], { type: cover.format })) : null;
+
+
+
+                    const extension = audioFiles[i].name.split(".").pop();
+                    const uniqueFileName = `${crypto.randomUUID()}.${extension}`;
+
+                    const fileHandle = await library.getFileHandle(uniqueFileName, { create: true });
+                    const writable  = await fileHandle.createWritable();
+                    await audioFiles[i].stream().pipeTo(writable);
+
+                    const uniquePath = `library/${uniqueFileName}`;
                     setSongInfo({
                         title: metadata.common.title || "Unknown Title",
                         artist: metadata.common.artist || "Unknown Artist",
@@ -98,20 +105,19 @@ export function useAudioEngine( setTrackData, volume, mute, player, audioFiles )
                         discNumber: metadata.common.discNumber || "Unknown Disc Number",
                         releaseYear: metadata.common.year || "Unknown Release Year",
                         artists: metadata.common.artists || "Unknown Artists",
-                        fileName: metadata.common.fileName || "Unknown File Name",
-                        coverUrl
+                        uniquePath 
                     });
                 }             
             } catch(e) {
                     console.error("Error parsing metadata:", e.message);
                 }
-        })
+        })();
         return () => {
             cancelled = true;
             if (coverUrl) { URL.revokeObjectURL(coverUrl) };
         }
 
-    }, [currentSong]);
+    }, [audioFiles]);
 
     return { handlePlay, songInfo }
 }

@@ -12,13 +12,12 @@ CREATE TABLE IF NOT EXISTS albums (
 ) STRICT;
 
 CREATE TABLE IF NOT EXISTS songs (
-    id INTEGER PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     title TEXT NOT NULL,
     album_id INTEGER, 
     duration REAL,
     track_number INTEGER,
     disc_number INTEGER,
-    file_name TEXT NOT NULL,
 
     FOREIGN KEY (album_id) REFERENCES albums(id)
 ) STRICT; 

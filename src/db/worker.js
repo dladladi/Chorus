@@ -27,4 +27,13 @@ function closeDB(){
   }
 }
 
+function insertDB(data){
+  if (db){
+    db.exec({
+      sql: "INSERT INTO songs (title, album_id, duration, track_number, disc_number) VALUES (?, ?, ?, ?, ?)",
+      bind: [],
+    })
+  }
+}
+
 expose({closeDB})
