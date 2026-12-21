@@ -9,7 +9,7 @@ import { GridPattern } from "@/components/ui/grid-pattern.jsx";
 
 export function SongList() {
   const inputRef = useRef();
-  const { setCurrentSong } = useAudioEngineContext();
+  const { setFiles } = useAudioEngineContext();
 
   function handleAdd(){
     inputRef.current.click();
@@ -19,7 +19,7 @@ export function SongList() {
     const file = Array.from(e.target.files);
     const audioFiles = file.filter(file => file.type.startsWith("audio/"));
     if (audioFiles.length === 0) return;
-    setCurrentSong(URL.createObjectURL(audioFiles[0]));
+    setFiles(URL.createObjectURL(audioFiles));
     e.target.value = "";
   }
   return (

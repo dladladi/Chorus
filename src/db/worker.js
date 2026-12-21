@@ -3,17 +3,28 @@ import schemaSql from './schema.sql?raw';
 import { expose } from "comlink";
 
 const sqlite3 = await sqlite3InitModule();
-
 console.log('Running SQLite3 version', sqlite3.version.libVersion);
+let db;
 
-const db = new sqlite3.oo1.OpfsDb('/chorus.sqlite3');
+try{
+  const poolUtil = await sqlite3.installOpfsSAHPoolVfs({preserveOnInitFailure: true,});
+  db = new poolUtil.OpfsSAHPoolDb('/chorus.sqlite3');
+  db.exec(schemaSql);
+  console.log("database initilized");
+} catch (e) {
+  if (e.name === 'NoModificationAllowedError' || e.message?.includes('Access Handle')) {
+    console.warn('Database is already open in another tab.');
+  } else {
+    throw e;
+  }
+}
 
-db.exec(schemaSql);
-console.log("database initilized");
 
 function closeDB(){
-  db.close();
-  console.log("db closed");
+  if (db){
+    db.close();
+    console.log("db closed");
+  }
 }
 
 expose({closeDB})

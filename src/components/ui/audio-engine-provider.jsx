@@ -14,9 +14,10 @@ export function AudioEngineProvider({ children }) {
   const [trackData, setTrackData] = useState(null);
   const [volume, setVolume] = useState(0.5);
   const [mute, setMute] = useState(false);
+  const [audioFiles, setAudioFiles] = useState(null);
   const [currentSong, setCurrentSong] = useState(null)
   const player = useAudioPlayer({src: currentSong});
-  const { handlePlay, songInfo } = useAudioEngine(setTrackData, volume, mute, player, currentSong);
+  const { handlePlay, songInfo } = useAudioEngine(setTrackData, volume, mute, player, audioFiles);
 
   useEffect(() => {
     return () => {
@@ -30,6 +31,8 @@ export function AudioEngineProvider({ children }) {
     <AudioEngineContext.Provider
       value={{
         database,
+        audioFiles,
+        setAudioFiles,
         handlePlay,
         currentSong,
         setCurrentSong,
