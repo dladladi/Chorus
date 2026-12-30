@@ -2,26 +2,15 @@ import { useEffect, useRef, useState } from "react";
 import { useGainNode } from "@/hooks/use-gain-node.js";
 import { useAudioContext } from "@/hooks/use-audio-context.jsx";
 import { parseBlob } from 'music-metadata';
+import { check } from '@/hooks/checker.js';
+import { useAudioEngineContext } from "@/components/ui/audio-engine-provider";
 
 const sourceNodeMap = new WeakMap();
 
-export function useAudioEngine( setTrackData, volume, mute, player, audioFiles ){
+export function useAudioEngine( setTrackData, volume, mute, player, audioFiles, database ){
         
     const { context, resume } = useAudioContext();
     const sourceRef = useRef(null);
-    const [songInfo, setSongInfo] = useState(
-        {
-            title: "Unknown Title",
-            artist: "Unknown Artist",
-            album: "Unknown Album",
-            duration: "Unknown duration",
-            trackNumber: "Unknown track number",
-            discNumber: "Unknown disc number",
-            releaseYear: "Unknow release year",
-            artists: "Unknown artists",
-            uniquePath: null,
-        }
-    );
 
     useEffect(() => {
         if (!context || !player.element) return;
@@ -96,18 +85,31 @@ export function useAudioEngine( setTrackData, volume, mute, player, audioFiles )
                     await audioFiles[i].stream().pipeTo(writable);
 
                     const uniquePath = `library/${uniqueFileName}`;
-                    setSongInfo({
+                    const songInfo = {
                         title: metadata.common.title || "Unknown Title",
                         artist: metadata.common.artist || "Unknown Artist",
                         album: metadata.common.album || "Unknown Album",
-                        duration: metadata.format.duration || "Unknown Duration",
-                        trackNumber: metadata.common.trackNumber || "Unknown Track Number",
-                        discNumber: metadata.common.discNumber || "Unknown Disc Number",
-                        releaseYear: metadata.common.year || "Unknown Release Year",
-                        artists: metadata.common.artists || "Unknown Artists",
+                        duration: metadata.format.duration ?? null,
+                        trackNumber: metadata.common.trackNumber ?? metadata.common.track?.no ?? null,
+                        discNumber: metadata.common.discNumber ?? metadata.common.disk?.no ?? null,
+                        releaseYear: metadata.common.year ?? null,
                         uniquePath 
-                    });
-                }             
+                    };
+                    const validate = check(songInfo);
+                    if (validate.valid){
+                        await database.insertDB(songInfo);
+                        console.log("SUCCESS");
+                    } else {
+                        console.log(validate.errors);
+                    }
+                }
+                const songs = await database.queryDB("SELECT * FROM songs");
+                const albums = await database.queryDB("SELECT * FROM albums");
+                const artists = await database.queryDB("SELECT * FROM artists");
+
+                console.table(songs);
+                console.table(albums);
+                console.table(artists); 
             } catch(e) {
                     console.error("Error parsing metadata:", e.message);
                 }
@@ -119,5 +121,5 @@ export function useAudioEngine( setTrackData, volume, mute, player, audioFiles )
 
     }, [audioFiles]);
 
-    return { handlePlay, songInfo }
+    return { handlePlay }
 }

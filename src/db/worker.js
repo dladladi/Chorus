@@ -29,11 +29,52 @@ function closeDB(){
 
 function insertDB(data){
   if (db){
-    db.exec({
-      sql: "INSERT INTO songs (title, album_id, duration, track_number, disc_number) VALUES (?, ?, ?, ?, ?)",
-      bind: [],
+
+    db.transaction(() => {
+      let albumID = db.selectValue(
+        "SELECT id FROM albums WHERE title = ?",
+        [data.album]
+      );
+
+      let artistID = db.selectValue(
+        "SELECT id FROM artists WHERE name = ?",
+        [data.artist]
+      )
+
+      if (!albumID) {
+        const fetch = db.exec({
+          sql: "INSERT INTO albums (title, release_year) VALUES (?, ?) RETURNING id",
+          bind: [data.album, data.releaseYear],
+          returnValue: "resultRows"
+        });
+
+        albumID = fetch[0][0];
+      }
+      db.exec({
+        sql: "INSERT INTO songs (title, display_artist, path_to_file, album_id, duration, track_number, disc_number ) VALUES (?, ?, ?, ?, ?, ?, ?)",
+        bind: [data.title, data.artist, data.uniquePath, albumID, data.duration, data.trackNumber, data.discNumber], 
+      });
+
+      if (!artistID) {
+        db.exec({
+          sql: "INSERT INTO artists (name) VALUES (?)",
+          bind: [data.artist]
+        });
+      }
+
     })
+
   }
 }
 
-expose({closeDB})
+function queryDB(sql, bind = []) {
+  if (!db) return [];
+  return db.exec({
+    sql,
+    bind,
+    returnValue: "resultRows",
+    rowMode: "object"
+  });
+}
+
+expose({closeDB, insertDB, queryDB})
