@@ -20,6 +20,7 @@ CREATE TABLE IF NOT EXISTS songs (
     duration REAL,
     track_number INTEGER,
     disc_number INTEGER,
+    cover_art_path TEXT,
 
     FOREIGN KEY (album_id) REFERENCES albums(id)
 ) STRICT; 

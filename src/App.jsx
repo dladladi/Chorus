@@ -31,7 +31,7 @@ export default function App() {
           </SidebarProvider>
 
 
-          <footer className="fixed bottom-0 left-0 z-50 w-full h-18 bg-sidebar border-t p-1.5 grid grid-cols-3 items-center">
+          <footer className="fixed bottom-0 left-0 z-50 w-full h-auto bg-sidebar border-t p-1.5 grid grid-cols-3 items-center">
 
 
             <div className="flex items-center justify-start">
@@ -50,11 +50,11 @@ export default function App() {
             </div>
 
 
-            <div className="flex flex-col items-center justify-center">
+            <div className="flex flex-col items-center justify-center ">
               <Player />
               <AudioPlayer player={player} >
                 <AudioPlayerTime />
-                <AudioPlayerSeek className="pt-1"/>
+                <AudioPlayerSeek className="pt-0.5"/>
                 <AudioPlayerTime type="remaining" />
               </AudioPlayer>
             </div>

@@ -10,19 +10,19 @@ export function Player(){
     return (
         <>
             <div className="flex items-center pt-1">
-                <Button variant="ghost" className="rounded-full px-5" size="icon-lg">
+                <Button variant="ghost" className="rounded-full px-5" size="icon">
                     <ShuffleIcon data-icon="inline-start"/>
                 </Button>
-                <Button variant="ghost" className="rounded-full" size="icon-lg">
+                <Button variant="none" className="rounded-full px-5" size="icon-sm">
                     <SkipBackIcon data-icon="inline-start" className="fill-current"/>
                 </Button>
-                <Button variant="default" className="rounded-full" size="icon-lg" onClick={() => handlePlay()} >
-                    {player.playing ? <PauseIcon data-icon="inline-start" className="fill-current"/> : <PlayIcon data-icon="inline-start" className="fill-current"/> }
+                <Button variant="default" className="rounded-full items-center" size="icon" onClick={() => handlePlay()} >
+                    {player.playing ? <PauseIcon className="fill-current"/> : <PlayIcon  className="fill-current"/> }
                 </Button>
-                <Button variant="ghost" className="rounded-full" size="icon-lg">
+                <Button variant="none" className="rounded-full px-5" size="icon-sm">
                     <SkipForwardIcon data-icon="inline-start" className="fill-current"/>
                 </Button>
-                <Button variant="ghost" className="rounded-full px-5" size="icon-lg">
+                <Button variant="ghost" className="rounded-full px-5" size="icon">
                     <RepeatIcon data-icon="inline-start" />
                 </Button>
             </div>

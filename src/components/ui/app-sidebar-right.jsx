@@ -11,7 +11,7 @@ export function AppSidebarRight() {
     const { trackData } = useAudioEngineContext();
     const analyzer = useAudioAnalyser(trackData, {bands:60, smoothing:0.12, minHz: 50, maxHz: 10000});
     return (
-        <Sidebar side="right" variant='none' collapsible='icon' className="pb-18">
+        <Sidebar side="right" variant='none' collapsible='icon' className="pb-17">
             <SidebarHeader className="items-start justify-center">
                 <SidebarTrigger size="icon" className="justify-center" />
             </SidebarHeader>

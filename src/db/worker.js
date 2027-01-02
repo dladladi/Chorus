@@ -2,32 +2,37 @@ import sqlite3InitModule from '@sqlite.org/sqlite-wasm';
 import schemaSql from './schema.sql?raw';
 import { expose } from "comlink";
 
-const sqlite3 = await sqlite3InitModule();
-console.log('Running SQLite3 version', sqlite3.version.libVersion);
 let db;
+const databaseReady = (async () => {
+  const sqlite3 = await sqlite3InitModule();
+  console.log('Running SQLite3 version', sqlite3.version.libVersion);
 
-try{
-  const poolUtil = await sqlite3.installOpfsSAHPoolVfs({preserveOnInitFailure: true,});
-  db = new poolUtil.OpfsSAHPoolDb('/chorus.sqlite3');
-  db.exec(schemaSql);
-  console.log("database initilized");
-} catch (e) {
-  if (e.name === 'NoModificationAllowedError' || e.message?.includes('Access Handle')) {
-    console.warn('Database is already open in another tab.');
-  } else {
-    throw e;
+  try{
+    const poolUtil = await sqlite3.installOpfsSAHPoolVfs({preserveOnInitFailure: true,});
+    db = new poolUtil.OpfsSAHPoolDb('/chorus.sqlite3');
+    db.exec(schemaSql);
+    console.log("database initilized");
+  } catch (e) {
+    if (e.name === 'NoModificationAllowedError' || e.message?.includes('Access Handle')) {
+      console.warn('Database is already open in another tab.');
+    } else {
+      throw e;
+    }
   }
-}
+
+}) ();
 
 
-function closeDB(){
+async function closeDB(){
+  await databaseReady;
   if (db){
     db.close();
     console.log("db closed");
   }
 }
 
-function insertDB(data){
+async function insertDB(data){
+  await databaseReady;
   if (db){
 
     db.transaction(() => {
@@ -51,8 +56,8 @@ function insertDB(data){
         albumID = fetch[0][0];
       }
       db.exec({
-        sql: "INSERT INTO songs (title, display_artist, path_to_file, album_id, duration, track_number, disc_number ) VALUES (?, ?, ?, ?, ?, ?, ?)",
-        bind: [data.title, data.artist, data.uniquePath, albumID, data.duration, data.trackNumber, data.discNumber], 
+        sql: "INSERT INTO songs (title, display_artist, path_to_file, album_id, duration, track_number, disc_number, cover_art_path ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        bind: [data.title, data.artist, data.uniquePath, albumID, data.duration, data.trackNumber, data.discNumber, data.coverArtPath], 
       });
 
       if (!artistID) {
@@ -67,7 +72,8 @@ function insertDB(data){
   }
 }
 
-function queryDB(sql, bind = []) {
+async function queryDB(sql, bind = []) {
+  await databaseReady;
   if (!db) return [];
   return db.exec({
     sql,
@@ -77,4 +83,26 @@ function queryDB(sql, bind = []) {
   });
 }
 
-expose({closeDB, insertDB, queryDB})
+async function libraryExists(){
+  await databaseReady;
+  if (!db) return false;
+  let libraryExists = db.selectValue(
+    "SELECT * FROM albums"
+  );
+
+  if (libraryExists) {
+    return true;
+  } else return false;
+}
+
+async function selectDB(){
+  await databaseReady;
+  if (!db) return false;
+  let library = db.selectObjects(
+    "SELECT songs.* , albums.title AS album_name, albums.release_year FROM songs LEFT JOIN albums ON songs.album_id = albums.id"
+  );
+  return library;
+}
+
+
+expose({closeDB, insertDB, queryDB, libraryExists, selectDB})

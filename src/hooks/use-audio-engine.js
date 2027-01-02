@@ -7,7 +7,7 @@ import { useAudioEngineContext } from "@/components/ui/audio-engine-provider";
 
 const sourceNodeMap = new WeakMap();
 
-export function useAudioEngine( setTrackData, volume, mute, player, audioFiles, database ){
+export function useAudioEngine( setTrackData, volume, mute, player, audioFiles, database, setLibUpdate) {
         
     const { context, resume } = useAudioContext();
     const sourceRef = useRef(null);
@@ -72,6 +72,40 @@ export function useAudioEngine( setTrackData, volume, mute, player, audioFiles, 
                 const library = await root.getDirectoryHandle("library", { create: true });
                 for ( let i = 0; i < audioFiles.length; i++){
                     const metadata = await parseBlob(audioFiles[i]);
+                    const cover = metadata.common.picture?.[0] ?? null;
+
+                    let coverArtPath = null;
+
+                    if (cover) {
+                        const imageExtensions = {
+                            "image/jpeg": "jpg",
+                            "image/png": "png",
+                            "image/webp": "webp",
+                            "image/gif": "gif",
+                        };
+
+                        const mimeType = cover.format.toLowerCase().split(";")[0];
+                        const imageExtension = imageExtensions[mimeType];
+
+                        if (imageExtension) {
+                            const coverFileName = `${crypto.randomUUID()}.${imageExtension}`;
+
+                            const coverHandle = await library.getFileHandle(
+                                coverFileName,
+                                { create: true }
+                            );
+
+                            const coverWritable = await coverHandle.createWritable();
+
+                            await coverWritable.write(
+                                new Blob([cover.data], { type: mimeType })
+                            );
+
+                            await coverWritable.close();
+
+                            coverArtPath = `library/${coverFileName}`;
+                        }
+                    }
                     if (cancelled) return;
 
 
@@ -93,7 +127,8 @@ export function useAudioEngine( setTrackData, volume, mute, player, audioFiles, 
                         trackNumber: metadata.common.trackNumber ?? metadata.common.track?.no ?? null,
                         discNumber: metadata.common.discNumber ?? metadata.common.disk?.no ?? null,
                         releaseYear: metadata.common.year ?? null,
-                        uniquePath 
+                        uniquePath,
+                        coverArtPath
                     };
                     const validate = check(songInfo);
                     if (validate.valid){
@@ -110,6 +145,7 @@ export function useAudioEngine( setTrackData, volume, mute, player, audioFiles, 
                 console.table(songs);
                 console.table(albums);
                 console.table(artists); 
+                setLibUpdate(true);
             } catch(e) {
                     console.error("Error parsing metadata:", e.message);
                 }
